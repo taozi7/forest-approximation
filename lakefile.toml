@@ -1,0 +1,6 @@
+name = "forest"
+version = "0.1.0"
+defaultTargets = ["Forest"]
+
+[[lean_lib]]
+name = "Forest"

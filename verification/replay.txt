@@ -1,0 +1,13 @@
+Forest.Components  45 safe declarations
+Forest.Layers  26 safe declarations
+Forest.Profiles  129 safe declarations
+Forest.Witness  57 safe declarations
+Forest.Comparison  76 safe declarations
+Forest.Example  42 safe declarations
+Forest.Eight  142 safe declarations
+Forest.Threshold  106 safe declarations
+Forest.Credits  96 safe declarations
+Forest.Sharp  57 safe declarations
+Forest  0 safe declarations
+Kernel replay passed. 776 declarations checked, including 0 repeated theorem proofs.
+Skipped 227 internal unsafe or partial compiler artifacts.

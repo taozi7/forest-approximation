@@ -1,0 +1,38 @@
+Forest.four_thirds {ts : List Forest.Tree} {allowed : Forest.Bid → Prop} {M P UM UP W : Nat}
+  (h : Forest.Certificate ts allowed M P UM UP W) :
+  M ≤ Forest.total Forest.Tree.cost ts + Forest.total Forest.Tree.second ts ∧
+    2 * P + Forest.total Forest.Tree.second ts ≤ 3 * Forest.total Forest.Tree.cost ts ∧
+      3 * min M P ≤ UM + 2 * UP ∧ UM + 2 * UP ≤ 4 * Forest.total Forest.Tree.cost ts
+Forest.Eight.eight_vertex {L : Nat} (hl : 40 ≤ L) {m pck : Forest.Eight.SetE} (hm : Forest.Eight.MatchingPurchase L m)
+  (hp : Forest.Eight.PackingPurchase L pck) :
+  Forest.Eight.Feasible Forest.Eight.paths ∧
+    (∀ (g : Forest.Eight.SetE),
+        Forest.Eight.Feasible g →
+          g ≠ Forest.Eight.paths → Forest.Eight.cost L Forest.Eight.paths < Forest.Eight.cost L g) ∧
+      Forest.Eight.cost L Forest.Eight.paths = 3 * L + 39 ∧
+        Forest.Eight.finish m = Forest.Eight.star ∧
+          Forest.Eight.finish pck = Forest.Eight.star ∧
+            Forest.Eight.Feasible Forest.Eight.star ∧
+              Forest.Eight.cost L (Forest.Eight.finish m) = 4 * L + 12 ∧
+                Forest.Eight.cost L (Forest.Eight.finish pck) = 4 * L + 12
+Forest.Eight.sharp_for_all_choices (a b : Nat) (h : 3 * a < 4 * b) :
+  ∃ N,
+    40 ≤ N ∧
+      ∀ (L : Nat),
+        N ≤ L →
+          ∀ (m pck : Forest.Eight.SetE),
+            Forest.Eight.MatchingPurchase L m →
+              Forest.Eight.PackingPurchase L pck →
+                let result :=
+                  min (Forest.Eight.cost L (Forest.Eight.finish m)) (Forest.Eight.cost L (Forest.Eight.finish pck));
+                a * Forest.Eight.cost L Forest.Eight.paths < b * result ∧
+                  3 * result < 4 * Forest.Eight.cost L Forest.Eight.paths
+'Forest.Graph.cuts_iff' does not depend on any axioms
+'Forest.Graph.closed_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forest.Graph.lifetime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forest.Rows.tree_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forest.four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forest.Example.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forest.Eight.eight_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Forest.Eight.sharp_for_all_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 523 theorem declarations in 11 project modules.

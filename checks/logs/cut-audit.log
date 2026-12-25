@@ -1,0 +1,5 @@
+Upward-closed families on five vertices: 7579
+Graph  feasible  rejected  comparisons  zero_optimum
+A 7579 0 97079 1
+B 166 7413 1432 47
+All cut, matching, packing and comparison checks passed.
